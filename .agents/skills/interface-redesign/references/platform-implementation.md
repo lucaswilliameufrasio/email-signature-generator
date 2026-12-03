@@ -18,8 +18,8 @@ these are checks, not framework-specific instructions.
 - **Hydration readiness.** If end-to-end tests click before client code is
   active, expose a readiness signal (for example an attribute set after mount)
   and wait for it in tests rather than adding sleeps.
-- **Sizes.** At least a 320–390 CSS px phone width and a wide desktop; also an
-  intermediate tablet width when layouts change there.
+- **Sizes.** Follow
+  [Wide canvas and reading measure](../../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure).
 - **Metadata.** Title, description, canonical, Open Graph/Twitter image, theme
   color, favicon and app icons consistent with the new system.
 - **Evidence.** Use the project's existing browser automation (Playwright,

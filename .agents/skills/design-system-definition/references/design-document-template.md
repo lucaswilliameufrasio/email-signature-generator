@@ -17,6 +17,8 @@ What is kept, what is removed, and why the previous direction failed.
 ## 3. Concept and principles
 Concept phrase and why it fits the brand and purpose.
 Principles as testable rules with "so we never …".
+When the direction was open: representative task, shared fixture, candidate
+captures, observed trade-off, and the selected composition.
 
 ## 4. Tokens
 ### Color
@@ -39,7 +41,14 @@ For each: anatomy, variants, sizes, states (default, hover, focus, pressed,
 selected, disabled, loading, empty, error, read-only), accessibility notes.
 
 ## 8. Screen patterns
-Layouts for the main screen types and where each component appears.
+When to use and avoid each main pattern, the first read and available action
+per state, density, and how the composition adapts at narrower widths.
+For each pattern, a state matrix (see user-experience-design
+references/screen-states.md): first use, no results, all done, one, a few,
+many, overflow, long/missing content, first load, refresh, saving, offline,
+stale, recoverable/fatal/validation errors, partial success, no permission,
+read-only, session expired, completion. Each row: verified with evidence,
+not applicable (why), or pending.
 
 ## 9. Engagement patterns and ethics
 Supported loops with their limits; prohibited patterns.
@@ -58,11 +67,13 @@ What was observed, why it is banned, what to do instead.
 ## 13. Pre-delivery checklist
 - [ ] Tokens only; no raw values in components
 - [ ] Contrast measured for new text/surface pairs
-- [ ] Every state designed, including empty and error
+- [ ] Every screen's state matrix filled: empty (first use, no results, all done), one, many, overflow, loading, error, no permission, completion; no row pending
 - [ ] Keyboard/focus and accessible names
 - [ ] Reduced motion respected
 - [ ] Real content only; honest empty states
-- [ ] Checked at the documented sizes with screenshots
+- [ ] First-viewport captures inspected: work leads the scan, peers read as peers, and the relevant action is apparent when one exists
+- [ ] Screenshots at relevant narrow and wide sizes; check reading measure and wide data surfaces separately
+- [ ] Design critique, task walkthrough or observed user results, accessibility, and visual regression labeled separately
 
 ## 14. Research sources
 | Source | What it informed | Consulted on |

@@ -1,29 +1,31 @@
 ---
 name: design-system-definition
 description: >-
-  Research, decide, and record a complete design definition for a product: brand
-  concept, principles, tokens, typography, color, motion, components, content
-  rules, ethical engagement patterns, platform adaptations, and a verifiable
-  checklist. Use before a redesign or a new product's first screens, when the
-  current look feels generic or inconsistent, when a previous redesign failed,
-  or when future work needs one documented visual direction. Covers web, mobile,
-  desktop, and terminal (TUI) interfaces. Research and audit come before visual
-  decisions; record the directives in the repository's own documentation.
+  Research, compare visual directions, and define a product's design system:
+  composition, identity, typography, tokens, and components. Use for first
+  screens, redesigns, or generic, cluttered, or inconsistent UI.
 ---
 
 # Define a product design system
 
-Produce a design definition that makes the product look serious and intentional,
-communicates what the brand is and what the product is for, and is precise enough
-that any later screen can be built or reviewed against it without guessing.
+Define a visual system that fits the audience, job, and product voice. Make it
+specific enough that later screens can be built and reviewed consistently,
+whether the brief calls for a quiet workspace or an expressive public surface.
 
-The order is the method: **understand → audit → research → decide → record →
-prove**. Do not choose colors, fonts, or layouts before the product, its users,
-and the current state are understood. Excellence here means every decision has a
-reason that traces back to the product, the user, or the evidence.
+The order is **understand → audit → research → compare → decide → record →
+prove**. Choose the composition around what the user needs to notice and do.
+Use color, type, and material to reinforce that composition. Every major decision
+should trace back to the job, the product's identity, or observed evidence.
 
 This skill defines and documents. Repainting every screen is the companion
 `interface-redesign` workflow; a definition is useful on its own.
+For a critique or direction proposal, keep the output focused on the decision
+and the evidence still needed. Use the full design record when defining a
+system for implementation.
+
+If a relative link to a companion skill is missing in a project-local
+installation, load that skill by name and use the reference from its own base
+directory. Continue with the material available if it is not installed.
 
 ## 1. Understand the product and its constraints
 
@@ -33,6 +35,9 @@ Record, from evidence:
 
 - **Purpose:** what the product does, for whom, and the one job a first-time user
   must understand within seconds.
+- **Decision:** what a returning user must notice or compare, what they can do
+  about it, and how that changes between first use, normal operation, and an
+  exception. A screen may primarily be for reading or monitoring.
 - **Brand:** name, existing marks, voice, language/locale, and anything the owner
   has said the brand must or must not feel like.
 - **Audience and context:** who uses it, where (commute, desk, terminal, store
@@ -51,17 +56,19 @@ a sensible default and state it.
 ## 2. Audit the current state before proposing anything
 
 Look at the real product, not only the code. Capture the main screens at the
-sizes that matter (for web: a narrow phone and a wide desktop; for TUI: 80×24 and
-a wide terminal; for desktop: default window and minimum size) using the
-repository's existing tooling or an approved viewer. Then write a short,
+sizes in
+[Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure)
+using the repository's existing tooling or an approved viewer. Then write a short,
 specific critique:
 
 - what communicates the purpose well and must be kept;
-- what makes it look generic, cheap, noisy, or untrustworthy (count the accents,
-  fonts, radii, shadows, icon styles, and one-off components);
+- what looks generic, noisy, or untrustworthy, and the visible choice behind it:
+  for example, cards making unlike information look equivalent or heavy chrome
+  making a workspace feel smaller;
 - usability heuristic violations (visibility of status, consistency, recognition
-  over recall, error prevention, aesthetic and minimalist design), each tied to a
-  screen;
+  over recall, error prevention), each tied to a screen and a consequence: the
+  generic page label gets read before the issue title; an onboarding prompt
+  pushes an active operational problem below the fold;
 - accessibility failures you can measure (contrast ratios, target sizes, focus
   visibility, motion, labels);
 - if a previous redesign was judged poor, why: name the concrete causes so the
@@ -71,6 +78,12 @@ specific critique:
 
 Research is evidence for decisions, not decoration. Keep a short source list
 (title, URL or document, date consulted) in the final record.
+
+Visual references chosen by the owner take priority for their assigned roles.
+When screenshots or links exist, use `reference-driven-design` to extract those
+roles. When the user delegates direction, find comparable shipped patterns and
+state why they apply. Ask only when taste or brand ambiguity would materially
+change the direction and is not already delegated.
 
 - **Category patterns:** how respected products in the same category structure
   discovery, browsing, playback, editing, or whatever the core job is. Extract
@@ -90,7 +103,15 @@ Research is evidence for decisions, not decoration. Keep a short source list
 When live research is unavailable, say so and label which guidance comes from
 general knowledge rather than a consulted source.
 
-## 4. Decide: concept, principles, and foundations
+## 4. Compare and decide: composition, concept, and foundations
+
+Use [choosing screen patterns](references/screen-patterns.md) to select
+composition and density by task, data shape, and platform. For materially new,
+rejected, or unresolved directions, use
+[visual comparison and review](references/visual-comparison.md) to compare two
+meaningfully different rendered compositions with the same data before rolling
+out foundations. For a small change within an established pattern, compare the
+changed screen against that pattern and baseline.
 
 Make the decisions in this order, each with a one-line rationale.
 
@@ -104,26 +125,30 @@ Make the decisions in this order, each with a one-line rationale.
 3. **Color.** Semantic tokens, not raw values in components: background and
    surface steps, text (primary, secondary, subtle), border, one action/accent
    color, status colors (success, warning, error, info), and any category colors
-   with their meaning. Compute and record contrast ratios for every text/surface
-   pair that ships; body text meets at least 4.5:1, large text and essential UI
-   at least 3:1. Restraint is the default: one accent used for actions and
-   current state reads as more serious than several competing accents. Never
-   rely on color alone to carry meaning.
+   with their meaning. Verify the rendered text and essential UI color pairs
+   against the applicable contrast criteria. Keep brand/action, selection, and
+   severity distinguishable. Use a label, icon, or shape with meaningful color.
 4. **Typography.** Prefer one family with a clear weight range (a second only
    with a specific job). Define the scale (sizes, line heights, weights,
-   tracking), numeric style for data, maximum line length, and how text wraps
-   and truncates. Respect platform font loading and user text-size settings.
+   tracking) and numeral style. Record what leads the scan and how the
+   composition lets it lead. A board, editor, or monitor may lead with its
+   work surface and repeat equal-weight peer labels; display type is useful
+   when scale aids the job. Define reading measure, wrapping, truncation, and how
+   to reveal full values. Respect user text-size settings.
 5. **Space, layout, shape, depth.** Spacing scale, grid and breakpoints (or
-   terminal column rules), radii, borders, elevation, and when translucency is
-   allowed (rarely over moving content; never where it hurts legibility).
+   terminal column rules), the text and form measure in
+   [Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
+   radii, borders, elevation, and when translucency is allowed (rarely over
+   moving content; never where it hurts legibility).
 6. **Iconography and imagery.** One icon style and size grid with accessible
    names; no emoji as interface icons. Imagery rules: only real, licensed
    assets; how to handle missing images honestly (initials, neutral placeholders,
    generated covers clearly marked); never use an album cover as a portrait or a
    stock photo as a real person.
-7. **Motion.** Purpose for each animation, durations and easing per type
-   (feedback, transition, emphasis), exits faster than entrances, and a
-   reduced-motion behavior for each.
+7. **Motion.** Use it when it clarifies a change, navigation, or direct
+   manipulation, or when an expressive moment serves the brief. Define
+   durations, easing, and a reduced-motion equivalent. Keep repeated work and
+   live reading stable.
 8. **Voice and microcopy.** Tone, the product's vocabulary (the same word for the
    same thing everywhere), empty/error/loading message patterns, and forbidden
    phrasing (fake urgency, guilt, dark-pattern copy).
@@ -132,6 +157,12 @@ Make the decisions in this order, each with a one-line rationale.
    loading, empty, error, offline, read-only). Include navigation, primary and
    secondary actions, cards/rows, inputs, dialogs/sheets, toasts, media/player
    controls if relevant, and status badges.
+   Screens need the same care: define each screen pattern with its
+   [state matrix](../user-experience-design/references/screen-states.md) (first use, no results, one item, many items,
+   overflow, long or missing content, loading, refresh, offline, errors, no
+    permission, completion). A pattern drawn only with comfortable sample data
+    is incomplete. Include the normal returning-user state, exceptions, and
+    combinations that change the leading fact or next action.
 10. **Engagement patterns.** The retention loop the product will support (for
     example a fresh edition, saving favorites, personal collections) with its
     ethical limits, and the patterns that are prohibited.
@@ -150,7 +181,10 @@ contain:
 - the concept, principles, and the audit findings it answers;
 - every token with its value, role, and computed contrast where relevant;
 - typography, space, shape, motion, icon, imagery, and voice rules;
-- component anatomy and states, and page/screen patterns;
+- component anatomy and states, and screen patterns with their appropriate and
+  inappropriate uses, scan order, density, state matrices, and narrow behavior;
+- direction comparison for material choices: same data, captures, chosen
+  approach, and the trade-off that ruled out the alternative;
 - **directives**: numbered MUST / MUST NOT rules that a reviewer can check;
 - anti-patterns observed in the audit and why they are banned;
 - a pre-delivery checklist;
@@ -173,13 +207,24 @@ user data, and is not indexed.
 
 - Recompute contrast for every documented pair; fix or flag failures.
 - Apply the definition to one representative screen (prototype, mockup, or a
-  real implementation slice in a branch) and capture it at the relevant sizes.
-  A definition never shown on a real screen is unproven.
-- Review that screen against each directive and the checklist; revise the
+  real implementation slice in a branch) and capture it at the sizes in
+  [Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
+  including its empty, single-item, many-item, loading, and error states.
+  Identify whether the evidence is a rendered prototype or the running app.
+  Use realistic, explicitly labeled fixtures when real data is unavailable.
+- Review that screen against each directive, the checklist, and the
+  [hierarchy and craft gates](references/psychology-and-heuristics.md). On a
+  wide canvas, also apply the reading measure in that file. Naming a
+  principle in the document is not passing the gates. If the capture fails, fix
+  the screen or the definition and recapture before handing it off. Revise the
   definition where it was ambiguous.
-- Present the concept, palette, type, and the sample screen to the owner for
-  approval before a full redesign. Approval of the definition is not approval to
-  deliver, commit, or publish.
+- Use the [task-based read](references/visual-comparison.md#review-with-a-task)
+  to separate visual judgment from technical and task evidence. An image
+  recorded by an end-to-end test has not necessarily been visually reviewed.
+- Present the concept, palette, type, and the sample screen to the owner.
+  Get approval before a full redesign unless the owner explicitly delegated
+  the direction. Approval of the definition does not authorize delivery,
+  commits, or publication.
 
 Report what was decided, where it is recorded, what was verified (with the
 evidence), what was not researched or not verified, and open questions.

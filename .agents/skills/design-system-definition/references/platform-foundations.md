@@ -11,7 +11,11 @@ change.
   script; define fallbacks with similar metrics to limit layout shift.
 - First paint must already be styled: critical CSS and font declarations reach
   the browser with the initial HTML in server-rendered and prerendered apps.
-- Breakpoints from content, mobile first; no horizontal scroll at 320 CSS px.
+- Set breakpoints from the content. At 320 CSS px, keep the page in one
+  scroll direction; isolate necessary two-dimensional content such as data
+  tables or maps and preserve access to its controls.
+- Wide and 21:9 canvases follow
+  [Wide canvas and reading measure](psychology-and-heuristics.md#wide-canvas-and-reading-measure).
 - Respect `prefers-reduced-motion`, `prefers-color-scheme` when supporting both
   themes, and user zoom (never disable it).
 - Social metadata: title, description, canonical URL, and an Open Graph image
@@ -34,7 +38,10 @@ change.
 - Window behavior: minimum size, resize reflow, multiple windows if relevant.
 - Keyboard-first operation: shortcuts following platform conventions, menu bar
   or command palette, visible focus.
-- Higher information density than mobile, with hover as enhancement only.
+- Use higher density when it improves repeated work or comparison; use a
+  readable measure for long content. Hover is an enhancement only.
+- Add a resizable inspector only when seeing the work and its supporting
+  information together helps; keep the work usable when the inspector closes.
 - High DPI / fractional scaling and system theme (light/dark, accent, contrast).
 - Native dialogs and file pickers where users expect them.
 

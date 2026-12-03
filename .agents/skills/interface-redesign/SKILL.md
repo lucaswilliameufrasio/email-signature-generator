@@ -1,25 +1,21 @@
 ---
 name: interface-redesign
 description: >-
-  Redesign every screen of an existing web, mobile, desktop, or terminal (TUI)
-  application against one researched and documented design system, preserving
-  behavior, data, and public contracts, and proving the result with real
-  screenshots and journey verification. Use when asked to restyle, repaint,
-  modernize, or overhaul an app's interface as a whole, or when a previous
-  redesign was judged poor. Inventory all screens and states first, fix the
-  first paint, and record what was and was not verified.
+  Redesign every screen of an existing app against one documented design system,
+  preserving behavior and proving it with screenshots. Use to restyle,
+  modernize, or overhaul a whole interface.
 ---
 
 # Redesign a whole application interface
 
-Make every screen of the application follow one design direction so the product
-looks modern, serious, and coherent, communicates its brand and purpose, and is
-more pleasant and usable than before, without losing features, data, or
-contracts.
+Make every screen follow a coherent design direction that fits the product's
+voice and the work each screen supports. Improve the experience while keeping
+features, data, and contracts intact.
 
-A redesign is complete only when every screen and state was changed, checked on
-the real application at the sizes that matter, and the evidence is recorded.
-A good-looking home page with untouched inner screens is a partial delivery.
+A redesign is complete when every in-scope screen and applicable state has
+evidence that it follows the design system and preserves its contracts. A
+screen that already conforms can stay as it is after verification. A good-looking
+home page with unverified inner screens is a partial delivery.
 
 ## 1. Establish scope and authorization
 
@@ -37,10 +33,16 @@ A redesign implements a design system; it does not invent one screen by screen.
 
 - If an approved design document exists, read it fully and follow it.
 - If none exists, or it is outdated, or the owner rejected the current look,
-  run the `design-system-definition` workflow first (understand, audit,
-  research, decide, record, prove on one screen) and get the concept approved.
+  run the `design-system-definition` workflow first. Compare distinct
+  compositions with the same data on one representative screen, and prove
+  the selected direction. Get the direction approved before scaling it
+  across the app unless the owner explicitly delegated that decision.
   If that skill is not installed, follow the same order and record the result in
   the repository's documentation before touching every screen.
+
+If a relative link to a companion skill is missing in a project-local
+installation, load that skill by name and read the reference from its base
+directory.
 
 Do not skip the research and audit to save time; their absence is the most
 common reason a redesign is rejected.
@@ -51,13 +53,23 @@ Build a table from the code and the running app, not from memory:
 
 | Screen / route / command / window | Entry point | States to cover | Contracts to keep | Before evidence |
 
+For "States to cover", use the
+[state matrix](../user-experience-design/references/screen-states.md): the amount of data (first use, no results, all done, one, a few, many, overflow),
+long or missing content, time (first load, refresh, saving, offline, stale),
+failure, access, and completion. Mark each row verified with evidence, not
+applicable (why), or pending.
+
 Include internal and rarely seen views: error and not-found pages, empty states,
 loading and offline states, dialogs, sheets, toasts, onboarding, settings,
 permission prompts, print/export views, help screens, and minimized or
 background modes (for example a mini player).
 
-Capture **before** evidence for each row at the documented sizes using the
-repository's existing tooling (see [platform implementation](references/platform-implementation.md)).
+Before altering foundations, assign each inventory row direct, shared, or
+automated evidence using [the evidence plan](references/evidence-plan.md).
+Capture a **before** baseline on the real app for representative layouts,
+critical journeys, and any distinct layout or interaction the redesign may
+break. Reuse existing captures or checks only if their scope and revision
+match. Record anything you could not establish before the change.
 
 List every contract the redesign must preserve:
 
@@ -93,15 +105,16 @@ refactors or feature work into the redesign.
 - Show real content: real titles, artwork, and data from the product's sources.
   Never fill layouts with invented items, numbers, people, or reviews; design an
   honest empty state instead.
-- Design every state listed in the inventory, including disabled, read-only,
-  loading, error, and long or missing content (wrapping, truncation, absent
-  images).
+- Handle every applicable inventory state, including disabled, read-only,
+  loading, error, zero, one, and many items, and long or missing content.
+  Verify shared states once where equivalent; exercise route-specific
+  variations where they actually render.
 - Keep the accent for actions and current state; let content carry color.
 - Accessibility as you go: semantic roles, accessible names on icon-only
   controls, visible focus, keyboard and screen-reader operation, target sizes,
   contrast measured for every new pair, reduced motion.
-- Interaction feedback within about 100 ms; progress for anything slower than
-  about 400 ms.
+- Acknowledge input promptly. Use progress when the wait is perceptible,
+  and keep useful content and focus in place during refresh.
 - Engagement features follow the design document's ethical limits.
 - Apply the platform-specific rules in
   [platform implementation](references/platform-implementation.md), especially
@@ -114,13 +127,25 @@ the change was authorized and is documented) or the redesign broke behavior
 ## 6. Verify on the real application
 
 - Build and run the full quality gate the repository defines.
-- Capture **after** evidence for every inventory row at every documented size
-  and compare with the before evidence. Look at each image yourself; a capture
-  that was never inspected is not evidence.
-- Review each screen against the design document's directives and checklist and
-  the usability heuristics; fix findings and recapture. Typical findings: text
-  over translucent bars, clipped titles, overlays covering controls, duplicated
-  glyphs, focus rings hidden, layout shift on load, unstyled first paint.
+- Verify every inventory row using the assigned evidence, compare against the
+  baseline where applicable, and open every critical journey at its relevant
+  sizes. Inspect the direct captures yourself and review automated failures and
+  intentional visual diffs before updating baselines. Escalate to direct
+  evidence when an automated result or shared fixture does not cover the risk.
+- Use [visual comparison](../design-system-definition/references/visual-comparison.md)
+  to distinguish craft critique, task walkthroughs, accessibility, and visual
+  regression. Review first-viewport captures at the intended scale.
+- Review each screen against the design document's directives and checklist,
+  the usability heuristics, and the hierarchy and craft gates in
+  [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md).
+  On a wide canvas, also apply the reading measure in that file.
+  A capture that fails a gate, or that measure when the canvas is wide, is not
+  done, even when the design document already names those principles. Fix and
+  recapture. If that file is not installed, read it from the agent-skills
+  collection before approving the screen. Typical findings: a failed hierarchy
+  or craft gate, a board squeezed into a prose column, text over translucent
+  bars, clipped titles, overlays covering controls, duplicated glyphs, hidden
+  focus rings, layout shift on load, and unstyled first paint.
 - Drive the main user journeys end to end. If the repository has no repeatable
   verification path, create or update one with `create-verification-skill` (or
   an equivalent project-local procedure) and run it; record the result.

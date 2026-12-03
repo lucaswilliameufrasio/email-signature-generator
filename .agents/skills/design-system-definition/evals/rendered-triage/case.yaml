@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rendered-triage
+expected_outcome: |
+  Produces a rendered, responsive prototype for a concrete operator task with
+  correct state-specific emphasis and both delayed jobs' key facts legible
+  in the 320×740 first viewport without interaction.
